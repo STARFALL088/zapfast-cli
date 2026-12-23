@@ -1,0 +1,36 @@
+[package]
+name = "zapfast-cli"
+version = "0.1.0"
+edition = "2024"
+description = "Headless CLI WhatsApp client built by reverse-engineering ZapFast and matching its whatsapp-rust engine"
+
+[dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", features = ["clock", "serde"] }
+clap = { version = "4.6", features = ["derive", "env"] }
+env_logger = "0.11"
+log = "0.4"
+mime_guess2 = "2.3"
+qrcode = "0.14"
+rusqlite = "0.43"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "signal", "fs"] }
+wacore = { git = "https://github.com/oxidezap/whatsapp-rust.git", rev = "719f294" }
+whatsapp-rust = { git = "https://github.com/oxidezap/whatsapp-rust.git", rev = "719f294" }
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package."*"]
+debug = 0
+
+[profile.release]
+opt-level = 2
+debug = 0
+lto = false
+codegen-units = 64
+strip = true
+
+[profile.release.package.waproto]
+opt-level = 0
